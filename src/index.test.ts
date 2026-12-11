@@ -70,7 +70,8 @@ test('formula compiles a simple formula without tsDefinitions', () => {
 			['>', {field: 'age'}, 35],
 		]);
 
-		// TypeScript: with cast types
+		// TypeScript: with cast types (the cast is the point of this case)
+		// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
 		formula({fields: studentTable.fields} as AirtableTsTable<{id: string; firstName: string; age: number}>, [
 			'AND',
 			// @ts-expect-error: field should be firstName, not lastName
